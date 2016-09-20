@@ -1,4 +1,3 @@
-#Docker Installation
 A Docker image exists for deploying LANraragi installs to your machine easily without disrupting your already-existing web server setup.  
 It also allows for easy installation on Windows/Mac !  
 

@@ -26,6 +26,6 @@ docker rm lanraragi
 
 This whole setup gets a working LANraragi container from the Docker Hub, but you can build your own bleeding edge version by downloading [the Docker setup](https://github.com/Difegue/LANraragi/raw/master/tools/DockerSetup) and executing :
 ```
-docker build -t whateverthefuckyouwant/lanraragi [PATH_TO_THE_DOCKERFILE]
+docker build -t whateverthefuckyouwant/lanraragi [FOLDER_CONTAINING_DOCKERFILE]
 ```  
 This will get the latest revision from the git repo and grab bower dependencies on its own.  

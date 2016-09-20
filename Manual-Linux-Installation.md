@@ -1,4 +1,3 @@
-#Manual Linux Installation  
 
 This guide is based on a bare-bones **Debian Jessie** installation.  
 If you use another Linux flavor, you probably know which package manager to use.  

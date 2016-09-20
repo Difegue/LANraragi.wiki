@@ -6,7 +6,7 @@ Multiple installation solutions are available to you:
 3. [Manual Linux Installation](https://github.com/Difegue/LANraragi/wiki/Manual-Linux-Installation)
 
 I recommend the Docker Installation for Windows/Mac users.  
-It's not possible yet to get the Linux installation running under the Windows 10 Linux subsystem. (Believe me I tried)
+It's not possible yet to get the Linux installation running under the Windows 10 Linux subsystem. (Believe me, I tried)
 
 
 

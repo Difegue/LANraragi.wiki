@@ -1,7 +1,6 @@
 
 This guide is based on a bare-bones **Debian Jessie** installation.  
 If you use another Linux flavor, you probably know which package manager to use.  
-For Windows users, use the Vagrant or Docker solutions outlined in the Readme.  
 
 ##Install required software:  
 

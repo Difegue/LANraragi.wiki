@@ -16,6 +16,9 @@ And on Windows :
 ```
 /c/Users/<path>
 ```  
+Docker can only access drives you allow it to, so if you want to setup in a folder on another drive, be sure to give Docker access to it.  
+
+
 Once your LANraragi container is loaded, you can access it at [http://localhost:8080/lanraragi](http://localhost:8080/lanraragi) .  
 You can use the following commands to stop/start/remove the container(Removing it won't delete the archive directory you specified) : 
 ```

@@ -1,4 +1,4 @@
-Due to LANraragi being an old-fashioned CGI web application at its core, updating is deceptively easy :  
+Due to LANraragi being an old-fashioned CGI web application at its core, updating is deceptively easy:  
 
 # _just replace all the files bro_  
 

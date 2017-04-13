@@ -55,7 +55,7 @@ bower install
 
 Those last two steps can be replaced by merely downloading one of [the releases](https://github.com/Difegue/LANraragi/releases) and unzipping in /var/www/lanraragi, if you don't feel like being bleeding edge.  
 
-##Configuration:  
+## Configuration:  
 
 Configure apache so that your LANraragi directory can execute .pl files.  
 Something like this in **sites-enabled**:  

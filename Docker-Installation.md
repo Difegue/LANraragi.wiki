@@ -6,7 +6,7 @@ Download [the Docker setup](https://www.docker.com/products/docker) and install 
 docker run --name=lanraragi -p 8080:80 -v [YOUR_ARCHIVE_DIRECTORY]:/var/www/lanraragi/content difegue/lanraragi
 
 ```
-Setting in your own archive directory. This directory will contain archives you either upload through the app or directly drop in.  
+The archive directory you have to specify in the command above will contain archives you either upload through the software or directly drop in.  
 
 On OSX, you should use something like :  
 ```
@@ -16,6 +16,7 @@ And on Windows :
 ```
 /c/Users/<path>
 ```  
+With c corresponding to your C:/ drive.
 Docker can only access drives you allow it to, so if you want to setup in a folder on another drive, be sure to give Docker access to it.  
 
 

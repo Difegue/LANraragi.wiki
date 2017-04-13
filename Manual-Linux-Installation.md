@@ -7,6 +7,7 @@ If you use another Linux flavor, you probably know which package manager to use.
 * A **web server**. I'll be using apache for this, but there's no reason you shouldn't be able to run it with nginx if you can wrestle through CGI.  
 ```
 apt-get install apache2
+a2enmod cgi
 ```
 
 * **Perl**. Should be built-in. Otherwise:  
@@ -18,7 +19,7 @@ apt-get install perl
 ``` 
 apt-get install cpanminus
 apt-get install make
-cpanm CGI Template Redis JSON::Parse CGI::Session File::ShareDir::Install CGI::Session::Driver::redis Image::Info IPC::Cmd LWP::Simple Digest::SHA URI::Escape Authen::Passphrase
+cpanm CGI Template Redis JSON::Parse CGI::Session File::ShareDir::Install CGI::Session::Driver::redis Image::Info IPC::Cmd LWP::Simple Digest::SHA URI::Escape Authen::Passphrase Switch
 ```
 Go watch some anime while it downloads all the dependencies.  
 Follow this link if you get locale errors while building the extra packages.
@@ -48,7 +49,7 @@ Use Bower to get the front-end dependencies:
 ```
 apt-get install npm
 npm install -g bower
-cd /var/www/lanraragi
+cd /var/www/html/lanraragi
 bower install
 ```  
 
@@ -59,7 +60,7 @@ Those last two steps can be replaced by merely downloading one of [the releases]
 Configure apache so that your LANraragi directory can execute .pl files.  
 Something like this in **sites-enabled**:  
 ```
-	<Directory /var/www/lanraragi/>
+	<Directory /var/www/html/lanraragi/>
 		Options ExecCGI
 		AddHandler cgi-script .cgi .pl
 	</Directory>
@@ -67,8 +68,8 @@ Something like this in **sites-enabled**:
 
 Be sure to set **read-write permissions** for your web server on the LANraragi directory. 
 ```
-chown -R www-data /var/www/lanraragi
-chmod -R 755 /var/www/lanraragi
+chown -R www-data /var/www/html/lanraragi
+chmod -R 755 /var/www/html/lanraragi
 ```
 
 If your Redis database has a different port or number from the default, edit **functions/functions_config.pl** to change it.  

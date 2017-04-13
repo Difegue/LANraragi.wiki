@@ -31,3 +31,9 @@ service apache2 start
 service redis-server start
 ```  
 
+You probably have to do this last step on each Windows boot. This can be automated by a Windows cmd script:
+```
+bash -c "service apache2 start"
+bash -c "service redis-server start"
+```  
+

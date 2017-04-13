@@ -2,7 +2,7 @@
 This guide is based on a bare-bones **Debian Jessie** installation.  
 If you use another Linux flavor, you probably know which package manager to use.  
 
-##Install required software:  
+## Install required software:  
 
 * A **web server**. I'll be using apache for this, but there's no reason you shouldn't be able to run it with nginx if you can wrestle through CGI.  
 ```

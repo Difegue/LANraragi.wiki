@@ -1,4 +1,4 @@
-![logo](https://raw.githubusercontent.com/Difegue/LANraragi/master/logo.png)
+![logo](https://raw.githubusercontent.com/Difegue/LANraragi/master/tools/logo.png)
 
 Thank you for showing interest in this networked chinese comic reading software.  
 Multiple installation solutions are available to you:  

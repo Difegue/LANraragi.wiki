@@ -45,12 +45,11 @@ Download the current build in your directory:
 git clone https://github.com/Difegue/LANraragi.git /var/www/lanraragi
 ```
 
-Use Bower to get the front-end dependencies:  
+Use npm to get the front-end dependencies:  
 ```
 apt-get install npm
-npm install -g bower
 cd /var/www/html/lanraragi
-bower install
+npm install
 ```  
 
 Those last two steps can be replaced by merely downloading one of [the releases](https://github.com/Difegue/LANraragi/releases) and unzipping in /var/www/lanraragi, if you don't feel like being bleeding edge.  

@@ -6,19 +6,9 @@ Download [the Docker setup](https://www.docker.com/products/docker) and install 
 docker run --name=lanraragi -p 8080:80 -v [YOUR_ARCHIVE_DIRECTORY]:/var/www/lanraragi/content difegue/lanraragi
 
 ```
-The archive directory you have to specify in the command above will contain archives you either upload through the software or directly drop in.  
+The archive directory you have to specify in the command above will contain archives you either upload through the software or directly drop in. Use absolute paths.
 
-On OSX, you should use something like :  
-```
-/Users/<path>
-```  
-And on Windows :  
-```
-/c/Users/<path>
-```  
-With c corresponding to your C:/ drive.
 Docker can only access drives you allow it to, so if you want to setup in a folder on another drive, be sure to give Docker access to it.  
-
 
 Once your LANraragi container is loaded, you can access it at [http://localhost:8080/lanraragi](http://localhost:8080/lanraragi) .  
 You can use the following commands to stop/start/remove the container(Removing it won't delete the archive directory you specified) : 

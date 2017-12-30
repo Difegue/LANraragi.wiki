@@ -7,7 +7,7 @@ Similarly to updating from a release, you can deploy your modified version to a 
 npm run deploy [user]@[myserverip]:[remote_lanraragi_location]
 ```
 
-Hot Trick: Adding the "DEV" keyword to the version number in index.pl will disable Github update nagging. _It's the little things_
+**Hot Trick**: Adding the "DEV" keyword to the version number in index.pl will disable Github update nagging. _It's the little things_
 
 ### Code Writing
 LRR is written in Perl on the server-side, with basic JQuery on the clientside.

@@ -23,3 +23,7 @@ This whole setup gets a working LANraragi container from the Docker Hub, but you
 docker build -t whateverthefuckyouwant/lanraragi [FOLDER_CONTAINING_DOCKERFILE]
 ```  
 This will get the latest revision from the git repo and grab npm dependencies on its own.  
+
+Keep in mind that due to the magic of the _Docker Cloud™_, the container on the _latest_ tag is always based on the latest files from the git repo. For better or for worse.
+
+Tags exist for major releases, so you can use those if the latest branch is too unstable.

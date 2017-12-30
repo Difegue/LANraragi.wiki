@@ -22,4 +22,4 @@ This whole setup gets a working LANraragi container from the Docker Hub, but you
 ```
 docker build -t whateverthefuckyouwant/lanraragi [FOLDER_CONTAINING_DOCKERFILE]
 ```  
-This will get the latest revision from the git repo and grab bower dependencies on its own.  
+This will get the latest revision from the git repo and grab npm dependencies on its own.  

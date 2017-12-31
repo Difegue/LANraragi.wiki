@@ -10,7 +10,7 @@ npm run deploy [user]@[myserverip]:[remote_lanraragi_location]
 **Hot Trick**: Adding the "DEV" keyword to the version number in index.pl will disable Github update nagging. _It's the little things_
 
 ### Code Writing
-LRR is written in Perl on the server-side, with basic JQuery on the clientside.
+LRR is written in Perl CGI on the server-side, with basic JQuery on the clientside. No real frameworks are being used at this time. 
 
 For PRs, as long as I can read it, it's fine! Which [might be easier said than done](https://www.perl.com/pub/2000/01/10PerlMyths.html/#Perl_looks_like_line_noise). 
 

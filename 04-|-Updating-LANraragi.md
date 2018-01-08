@@ -19,7 +19,7 @@ You can open a bash prompt on the Docker container by using the command:
 ```
 docker exec -it lanraragi bash
 ```
-Check [#16 for more details.](https://github.com/Difegue/LANraragi/issues/16)
+The old docker_ssh method is busted, check [#16 for more details.](https://github.com/Difegue/LANraragi/issues/16)
 
 ## Updating a Vagrant installation
 You can open a remote console on the Vagrant VM by using the command: 

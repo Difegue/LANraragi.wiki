@@ -15,14 +15,11 @@ npm run deploy [user]@[myserverip]:[remote_lanraragi_location]
 This will automatically update the latest dependencies as well.
 
 ## Updating a Docker installation
-You can open a ssh tunnel to your docker container using the following command:
+You can open a bash prompt on the Docker container by using the command:
 ```
-docker run -e CONTAINER=lanraragi -e AUTH_MECHANISM=noAuth --name lanraragi_ssh -p 2222:22  --rm -v /var/run/docker.sock:/var/run/docker.sock jeroenpeeters/docker-ssh
+docker exec -it lanraragi bash
 ```
-Once this is done, you can use npm to deploy from the release folder:
-```
-npm run deploy root@localhost:2222:/var/www/lanraragi
-```
+Check [#16 for more details.](https://github.com/Difegue/LANraragi/issues/16)
 
 ## Updating a Vagrant installation
 You can open a remote console on the Vagrant VM by using the command: 

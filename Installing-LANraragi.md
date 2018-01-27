@@ -1,4 +1,6 @@
 - [Docker Installation (Recommended)](#docker-installation--recommended-)
+  * [Cloning the base LRR image](#cloning-the-base-lrr-image)
+  * [Building your own](#building-your-own)
 - [Native Linux Installation](#native-linux-installation)
   * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
   * [Needed dependencies](#needed-dependencies)

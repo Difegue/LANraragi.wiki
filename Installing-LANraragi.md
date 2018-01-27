@@ -13,6 +13,8 @@
 A Docker image exists for deploying LANraragi installs to your machine easily without disrupting your already-existing web server setup.  
 It also allows for easy installation on Windows/Mac !  
 
+### Cloning the base LRR image
+
 Download [the Docker setup](https://www.docker.com/products/docker) and install it. Once you're done, execute:  
 ``
 docker run --name=lanraragi -p 3000:3000 --mount type=bind,source=[YOUR_CONTENT_DIRECTORY],target=/home/koyomi/lanraragi/content difegue/lanraragi
@@ -32,16 +34,18 @@ docker start lanraragi
 docker rm lanraragi
 ```  
 
-This whole setup gets a working LANraragi container from the Docker Hub, but you can build your own bleeding edge version by executing ``npm run docker-build``  from a cloned Git repo.
-
-This will use your cloned Git repo to build the image, modifications you might have made included. 
-
 Keep in mind that due to the magic of the _Docker Cloud™_, the container on the _latest_ tag is always based on the latest files from the git repo. For better or for worse.
 
 [Tags](https://hub.docker.com/r/difegue/lanraragi/tags/) exist for major releases, so you can use those if the latest branch is too unstable:  
 ``
 docker run [yadda yadda] difegue/lanraragi:0.4.0
 ``
+
+### Building your own
+
+The previous setup gets a working LANraragi container from the Docker Hub, but you can build your own bleeding edge version by executing ``npm run docker-build``  from a cloned Git repo.
+
+This will use your cloned Git repo to build the image, modifications you might have made included. 
 
 
 ## Native Linux Installation

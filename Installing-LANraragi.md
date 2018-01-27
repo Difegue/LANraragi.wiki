@@ -1,0 +1,120 @@
+- [Docker Installation (Recommended)](#docker-installation--recommended-)
+- [Native Linux Installation](#native-linux-installation)
+  * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
+  * [Needed dependencies](#needed-dependencies)
+  * [Installing LRR](#installing-lrr)
+- [Native Windows Installation](#native-windows-installation)
+  * [Needed dependencies](#needed-dependencies-1)
+  * [Installing LRR](#installing-lrr-1)
+- [Windows Subsystem for Linux Installation](#windows-subsystem-for-linux-installation)
+
+## Docker Installation (Recommended)
+
+A Docker image exists for deploying LANraragi installs to your machine easily without disrupting your already-existing web server setup.  
+It also allows for easy installation on Windows/Mac !  
+
+Download [the Docker setup](https://www.docker.com/products/docker) and install it. Once you're done, execute:  
+``
+docker run --name=lanraragi -p 3000:3000 --mount type=bind,source=[YOUR_CONTENT_DIRECTORY],target=/home/koyomi/lanraragi/content difegue/lanraragi
+``
+
+The content directory you have to specify in the command above will contain archives you either upload through the software or directly drop in, alongside generated thumbnails. (Standard behavior)
+
+It will also house the LANraragi database.  This is **exclusive** to the Docker installation, as it allows the user to hotswap containers without losing any data.
+
+Docker can only access drives you allow it to, so if you want to setup in a folder on another drive, be sure to give Docker access to it.  
+
+Once your LANraragi container is loaded, you can access it at [http://localhost:3000](http://localhost:3000) .  
+You can use the following commands to stop/start/remove the container(Removing it won't delete the archive directory you specified) : 
+```
+docker stop lanraragi
+docker start lanraragi
+docker rm lanraragi
+```  
+
+This whole setup gets a working LANraragi container from the Docker Hub, but you can build your own bleeding edge version by executing ``npm run docker-build``  from a cloned Git repo.
+
+This will use your cloned Git repo to build the image, modifications you might have made included. 
+
+Keep in mind that due to the magic of the _Docker Cloud™_, the container on the _latest_ tag is always based on the latest files from the git repo. For better or for worse.
+
+[Tags](https://hub.docker.com/r/difegue/lanraragi/tags/) exist for major releases, so you can use those if the latest branch is too unstable:  
+``
+docker run [yadda yadda] difegue/lanraragi:0.4.0
+``
+
+
+## Native Linux Installation
+
+The following instructions are based on **Debian Stretch.**
+
+### A small FYI about Vendor Perl
+
+As you might have noticed, LANraragi entirely depends on the Perl programming language.  
+A version of Perl usually ships already compiled on most Linux distributions. It's usually called "Vendor Perl".  
+
+Using vendor Perl is [generally discouraged](http://www.modernperlbooks.com/mt/2012/01/avoiding-the-vendor-perl-fad-diet.html) due to possible fuck-ups by the Linux distribution creator.  
+As such, you might want to install LANraragi with your own compiled Perl, using a tool such as [Perlbrew](https://perlbrew.pl/).  
+
+And this is just fine! However, I'll consider we're using Vendor Perl here, for the following reasons:  
+* The Debian Vendor Perl works flawlessly with LANraragi, and due to Debian being one of the most used Linux distros, it's likely users can just use it as-is and avoid losing an hour building their own Perl.  
+* The [PerlMagick](http://search.cpan.org/~jcristy/PerlMagick-6.89-1/Magick.pm) package, required by LRR, is an **incredible pain** to build and install, and as such is not included in the installer scripts. Debian Vendor Perl users can just install the prebuilt version from Apt. Other users, you're on your own!
+
+### Needed dependencies
+
+```  
+RUN apt-get update
+RUN apt-get upgrade -y
+RUN apt-get install build-essential make gnupg cpanminus redis-server unar imagemagick libimage-magick-perl 
+```  
+_Base software dependencies._  
+Once again, if running under a non-vendor Perl, you'll have to build the [Image::Magick](http://search.cpan.org/~jcristy/PerlMagick-6.89-1/Magick.pm) Perl library on your own.
+
+
+```  
+RUN curl -sL https://deb.nodesource.com/setup_9.x | bash -
+RUN apt-get install -y nodejs
+```  
+_Node.js and NPM._
+
+### Installing LRR 
+
+All you need to do is clone the git repo somewhere and run the installer.  
+I recommend doing this with a brand new Linux user account. (I'm using "koyomi" here):  
+
+```  
+git clone http://github.com/Difegue/LANraragi /home/koyomi/lanraragi
+cd /home/koyomi/lanraragi && npm run lanraragi-installer install-full
+```  
+Once this is done, you can get started by running ``npm start`` and opening [http://localhost:3000](http://localhost:3000).
+
+## Native Windows Installation
+
+With the Mojolicious port, all of LANraragi's software dependencies have working Windows versions, making native installs now possible!
+
+### Needed dependencies
+
+Install the following MSIs.
+
+* [Perl](https://strawberryperl.com/download/5.26.1.1/strawberry-perl-5.26.1.1-64bit.msi)
+* [Redis](https://github.com/MicrosoftArchive/redis/releases/download/win-3.2.100/Redis-x64-3.2.100.msi)
+* [Node and NPM](https://nodejs.org/dist/v9.4.0/node-v9.4.0-x64.msi)
+* [unar](https://theunarchiver.com/downloads/unarWindows.zip)
+
+unar is just an executable, so [add it to your Windows PATH manually.](https://stackoverflow.com/questions/9546324/adding-directory-to-path-environment-variable-in-windows)
+
+Once Perl is installed, you'll want to run the following command to install PerlMagick: `` ppm install Image-Magick ``
+
+### Installing LRR 
+
+Clone/Download the Git repository somewhere, and run `` npm run lanraragi-installer install-full ``. You're done!
+
+You can start LRR by running ``npm start`` and opening [http://localhost:3000](http://localhost:3000).
+
+## Windows Subsystem for Linux Installation
+
+LRR currently works on the WSL, but the variety of hacks needed and having to start services by hand every time makes this **extremely unrecommended** for the time being.  
+
+Wait for Redstone 4.
+
+

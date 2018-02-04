@@ -14,10 +14,10 @@ Thank you for showing interest in this networked chinese comic reading software.
   * [Adding and Reading Archives](#on-the-right)
   * [Importing Metadata using Plugins](#on-the-right)
   * [Importing/Exporting the Database to JSON](#on-the-right)
-- [Updating LANraragi](#paste-your-document-in-here)
-  * [Docker](#and-a-table-of-contents)
-  * [Vagrant](aaaa)
-  * [Native OS Versions](#on-the-right)
+- [Updating LANraragi](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi)
+  * [Docker](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#docker)
+  * [Vagrant](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#vagrant)
+  * [Native OS Versions](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#native-os-installs--linux-windows-)
 
 # For Developers
 

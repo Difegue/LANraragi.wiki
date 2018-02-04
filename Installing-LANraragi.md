@@ -111,7 +111,7 @@ Once Perl is installed, you'll want to run the following command to install Perl
 
 ### Installing LRR 
 
-Clone/Download the Git repository somewhere(or download one of [the releases](https://github.com/Difegue/LANraragi/releases)).
+Clone/Download the Git repository somewhere(or download one of [the releases](https://github.com/Difegue/LANraragi/releases)).  
 Chock the unar/lsar executables in it, and run `` npm run lanraragi-installer install-full ``. You're done!
 
 You can start LRR by running ``npm start`` and opening [http://localhost:3000](http://localhost:3000).

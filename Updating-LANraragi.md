@@ -29,8 +29,6 @@ Those two commands will update the wrapped Docker image to the latest one(basica
 Getting all the files from the latest release and pasting them in the directory of the application should give you a painless update 95% of the time.  
 
 To be on the safe side, make sure to rerun the installer once this is done:
-
 ```
 npm run lanraragi-installer install-full
 ```
-It doesn't really get any easier than this.

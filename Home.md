@@ -5,8 +5,8 @@ Thank you for showing interest in this networked chinese comic reading software.
 # For Users
 
 - [Installing LANraragi](https://github.com/Difegue/LANraragi/wiki/Installing-LANraragi)  
-  * [Vagrant (Recommended)](https://github.com/Difegue/LANraragi/wiki/Installing-LANraragi/_edit#vagrant-installation-recommended-for-windows-78)
-  * [Docker](https://github.com/Difegue/LANraragi/wiki/Installing-LANraragi#docker-installation--recommended-)
+  * [Docker (Recommended)](https://github.com/Difegue/LANraragi/wiki/Installing-LANraragi#docker-installation--recommended-)
+  * [Vagrant (Recommended for Win7/Win8)](https://github.com/Difegue/LANraragi/wiki/Installing-LANraragi/_edit#vagrant-installation-recommended-for-windows-78)
   * [Linux](https://github.com/Difegue/LANraragi/wiki/Installing-LANraragi#native-linux-installation)
   * [Native Windows and WSL](https://github.com/Difegue/LANraragi/wiki/Installing-LANraragi#native-windows-installation)
 - [Using LANraragi](#paste-your-document-in-here)

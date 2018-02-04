@@ -1,4 +1,4 @@
-- [Docker Installation (Recommended)](#docker-installation--recommended-)
+- [Docker Installation (Recommended)](#docker-installation-recommended-)
   * [Cloning the base LRR image](#cloning-the-base-lrr-image)
   * [Building your own](#building-your-own)
 - [Vagrant Installation (Recommended for Windows 7/8)](#vagrant-installation-recommended-for-windows-78)

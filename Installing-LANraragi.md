@@ -1,6 +1,7 @@
 - [Docker Installation (Recommended)](#docker-installation--recommended-)
   * [Cloning the base LRR image](#cloning-the-base-lrr-image)
   * [Building your own](#building-your-own)
+- [Vagrant Installation (Recommended for Windows 7/8)](#vagrant-installation--recommended-)
 - [Native Linux Installation](#native-linux-installation)
   * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
   * [Needed dependencies](#needed-dependencies)
@@ -24,7 +25,7 @@ docker run --name=lanraragi -p 3000:3000 --mount type=bind,source=[YOUR_CONTENT_
 
 The content directory you have to specify in the command above will contain archives you either upload through the software or directly drop in, alongside generated thumbnails. (Standard behavior)
 
-It will also house the LANraragi database.  This is **exclusive** to the Docker installation, as it allows the user to hotswap containers without losing any data.
+It will also house the LANraragi database(As database.rdb). This is **exclusive** to the Docker installation, as it allows the user to hotswap containers without losing any data.
 
 Docker can only access drives you allow it to, so if you want to setup in a folder on another drive, be sure to give Docker access to it.  
 
@@ -49,6 +50,20 @@ The previous setup gets a working LANraragi container from the Docker Hub, but y
 
 This will use your cloned Git repo to build the image, modifications you might have made included. 
 
+## Vagrant Installation (Recommended for Windows 7/8)
+
+You can use the available Vagrantfile with [Vagrant](https://www.vagrantup.com/downloads.html) to deploy a virtual machine on your computer with LANraragi preinstalled.  
+Download [the Vagrantfile setup](https://github.com/Difegue/LANraragi/raw/master/tools/VagrantSetup) and put it in your future LANraragi folder, and enter the following commands in a terminal pointed to that folder:
+```
+vagrant plugin install vagrant-vbguest
+vagrant up
+```
+Once the Vagrant machine is up and provisioned, you can access LANraragi at [http://localhost:3000](http://localhost:3000).  
+Archives you upload will be placed in the directory of the Vagrantfile.  
+
+The Vagrant machine is a simple Docker wrapper, so the database will also be stored in this directory. (As database.rdb)
+
+You can use `` vagrant halt `` to stop the VM when you're done. To start it up again, use `` vagrant up ``.
 
 ## Native Linux Installation
 

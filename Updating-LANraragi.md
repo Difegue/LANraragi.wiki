@@ -1,0 +1,34 @@
+- [Docker](#docker)
+- [Vagrant](#vagrant)
+- [Native OS installs (Linux/Windows)](#native-os-installs--linux-windows-)
+
+
+## Docker
+
+As Docker containers are immutable, you need to destroy your existing container and build a new one.
+```
+docker pull difegue/lanraragi
+docker stop lanraragi
+docker rm lanraragi
+docker run --name=lanraragi -p 3000:3000 --mount type=bind,source=[YOUR_CONTENT_DIRECTORY],target=/home/koyomi/lanraragi/content difegue/lanraragi
+```  
+As long as you use the same content directory as the mount source, your data will still be there.
+
+## Vagrant
+
+From the directory where the Vagrantfile is located: 
+
+```
+vagrant up
+vagrant provision
+```
+Those two commands will update the wrapped Docker image to the latest one(basically automatically doing the commands up there on the Docker section). No other operations are needed.
+
+## Native OS installs (Linux/Windows)
+
+Getting all the files from the latest release and pasting them in the directory of the application should give you a painless update 95% of the time.  
+
+```
+rsync --exclude content -av [lanraragi_release_folder] [lanraragi_working_folder]
+```
+It doesn't really get any easier than this.

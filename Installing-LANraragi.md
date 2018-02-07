@@ -137,8 +137,14 @@ You can start LRR by running ``npm start`` and opening [http://localhost:3000](h
 
 ## Windows Subsystem for Linux Installation
 
-LRR currently works on the WSL, but the variety of hacks needed and having to start services by hand every time makes this **extremely unrecommended** for the time being.  
+Due to this setup demanding a subsystem usually meant for developers, I wouldn't recommend it for standard users.  
+However, it is deceptively simple:  
 
-Wait for Redstone 4.
+* Step 1: Install the [Redis Windows Port](https://github.com/MicrosoftArchive/redis/releases/download/win-3.2.100/Redis-x64-3.2.100.msi)
+* Step 2: Follow the [Linux Guide](#native-linux-installation) in your WSL terminal, omitting the Redis installation in dependencies.
+
+In this hybrid setup, LRR interacts with the Windows Redis server seamlessly. Magic!  
+
+Redis can be installed on the Linux side as well, but one would have to start it by hand alongside LRR on every OS boot. 
 
 

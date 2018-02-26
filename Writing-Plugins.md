@@ -1,7 +1,7 @@
 - [How To Write a Plugin for LRR](#docker-installation-recommended)
   * [Available Language and Modules](#building-your-own)
   * [Metadata Syntax](#cloning-the-base-lrr-image)
-  * [`get_tags` Syntax](#cloning-the-base-lrr-image)
+  * [Expected Input](#cloning-the-base-lrr-image)
   * [Installing and Testing your Plugin](#cloning-the-base-lrr-image)
 - [Boilerplate and Frequently used API functions](#native-linux-installation)
   * [Plugin Template](#a-small-fyi-about-vendor-perl)
@@ -16,8 +16,7 @@ This part of the documentation aims at giving pointers to would-be Plugin develo
 ### Available Language and Modules
 
 Plugins are expected to be [Perl Modules](http://www.perlmonks.org/?node_id=102347).  
-Only one subroutine needs to be implemented for the module to be recognized:  
-- `get_tags`, which contains your working code.
+Only one subroutine needs to be implemented for the module to be recognized: `get_tags`, which contains your working code.  You're free to implement other subroutines for cleaner code, of course.
 
 Once the module is recognized, it will be available for use in LANraragi.  
 All Perl features are available for use, as well as all installed CPAN Modules and LRR API functions present.  
@@ -29,18 +28,44 @@ None of this is obviously an issue if the application is installed in a proper f
 
 Still, as said in the User Documentation, be careful of what you do with Plugins.
 
-### Metadata Syntax  
+### Metadata  
 
-### `get_tags` Syntax
+### Expected Input 
 
-* **Expected Input**
+The following section deals with writing the `get_tags` subroutine.  
 
-* **One-shot and Global Arguments**
 
-* **Expected Output**
+### One-shot and Global Arguments
+
+Besides information about the archive, LRR can also transmit to your plugin two arguments: A Global argument and a One-Shot Argument.  
+
+The _Global Argument_ can be set by the user in Plugin Configuration, and is transmitted every time.  
+Typical uses for it include login credentials for a remote website, configuration options, etc. Basic stuff.
+
+The _One-Shot Argument_ can be set by the user every time he uses your Plugin on a specific file, through LRR's Edit Menu.  
+It's more meant for special overrides you'd want to use for this specific file: For example, in E-Hentai and nHentai plugins, it can be used to set a specific Gallery URL you want to pull tags from. 
+
+If you want the user to be able to enter those arguments, the `global_arg` and `oneshot_arg` fields must be present, and contain brief descriptions of what your arguments are for.
+
+### Expected Output
+
+Once you're done and obtained your tags, all that's needed for LRR to handle them is to return a hash containg said tags:
+
+<pre>return ( tags => "my tags" );</pre>
+
+If you couldn't obtain tags for some reason, you can tell LRR that an error occurred by returning a hash containing an "error" field:
+
+<pre>return ( error => "my error :(" );</pre> 
+
+If you do this, no tags will be added for this archive, and the error will be logged/displayed to the user.
 
 ### Installing and Testing your Plugin
 
+Installing a Plugin is as simple as dropping the .pm file in LANraragi's Plugin directory.  
+Restart the app, and your Plugin's name should appear on the initial listing.  
+
+Once this is done, you can test your plugin by simply using it, either by enabling it for Auto-Tagging or on individual archives.  
+If LANraragi is running in Debug Mode, debug messages from your plugin will be logged. 
 
 ## Boilerplate and Frequently used API functions
 

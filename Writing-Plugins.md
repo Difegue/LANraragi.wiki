@@ -1,6 +1,6 @@
 - [How To Write a Plugin for LRR](#docker-installation-recommended)
   * [Available Language and Modules](#building-your-own)
-  * [Metadata Syntax](#cloning-the-base-lrr-image)
+  * [Plugin Metadata](#cloning-the-base-lrr-image)
   * [Expected Input](#cloning-the-base-lrr-image)
   * [Global and One-Shot Arguments](#cloning-the-base-lrr-image)
   * [Expected Output](#cloning-the-base-lrr-image)
@@ -30,14 +30,14 @@ None of this is obviously an issue if the application is installed in a proper f
 
 Still, as said in the User Documentation, be careful of what you do with Plugins.
 
-### Metadata  
+### Plugin Metadata  
 
 ### Expected Input 
 
 The following section deals with writing the `get_tags` subroutine.  
 
 
-### One-shot and Global Arguments
+### Global and One-Shot Arguments
 
 Besides information about the archive, LRR can also transmit to your plugin two arguments: A Global argument and a One-Shot Argument.  
 

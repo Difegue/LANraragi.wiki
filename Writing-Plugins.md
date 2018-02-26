@@ -41,13 +41,14 @@ The following section deals with writing the `get_tags` subroutine.
 
 Besides information about the archive, LRR can also transmit to your plugin two arguments: A Global argument and a One-Shot Argument.  
 
-The _Global Argument_ can be set by the user in Plugin Configuration, and is transmitted every time.  
+The **Global Argument** can be set by the user in Plugin Configuration, and is transmitted every time.  
 Typical uses for it include login credentials for a remote website, configuration options, etc. Basic stuff.
 
-The _One-Shot Argument_ can be set by the user every time he uses your Plugin on a specific file, through LRR's Edit Menu.  
-It's more meant for special overrides you'd want to use for this specific file: For example, in E-Hentai and nHentai plugins, it can be used to set a specific Gallery URL you want to pull tags from. 
+The **One-Shot Argument** can be set by the user every time he uses your Plugin on a specific file, through LRR's Edit Menu.  
+It's more meant for special overrides you'd want to use for this specific file:  
+For example, in E-Hentai and nHentai plugins, it can be used to set a specific Gallery URL you want to pull tags from. 
 
-If you want the user to be able to enter those arguments, the `global_arg` and `oneshot_arg` fields must be present, and contain brief descriptions of what your arguments are for.
+If you want the user to be able to enter those arguments, the `global_arg` and `oneshot_arg` fields must be present in metadata, and contain brief descriptions of what your arguments are for.
 
 ### Expected Output
 

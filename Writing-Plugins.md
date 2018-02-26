@@ -2,12 +2,10 @@
   * [Available Language and Modules](#building-your-own)
   * [Metadata Syntax](#cloning-the-base-lrr-image)
   * [`get_tags` Syntax](#cloning-the-base-lrr-image)
+  * [Installing and Testing your Plugin](#cloning-the-base-lrr-image)
 - [Boilerplate and Frequently used API functions](#native-linux-installation)
   * [Plugin Template](#a-small-fyi-about-vendor-perl)
   * [API functions](#needed-dependencies)
-- [Testing a Plugin and Interfacing with LRR](#vagrant-installation-recommended-for-windows-78)
-  * [Global and One-Shot Arguments](#cloning-the-base-lrr-image)
-  * [Installing and Testing Plugins](#cloning-the-base-lrr-image)
 
 
 ## How To Write a Plugin for LRR
@@ -18,7 +16,7 @@ This part of the documentation aims at giving pointers to would-be Plugin develo
 ### Available Language and Modules
 
 Plugins are expected to be [Perl Modules](http://www.perlmonks.org/?node_id=102347).  
-Only one subroutine need to be implemented for the module to be recognized:  
+Only one subroutine needs to be implemented for the module to be recognized:  
 - `get_tags`, which contains your working code.
 
 Once the module is recognized, it will be available for use in LANraragi.  
@@ -34,6 +32,14 @@ Still, as said in the User Documentation, be careful of what you do with Plugins
 ### Metadata Syntax  
 
 ### `get_tags` Syntax
+
+* **Expected Input**
+
+* **One-shot and Global Arguments**
+
+* **Expected Output**
+
+### Installing and Testing your Plugin
 
 
 ## Boilerplate and Frequently used API functions
@@ -76,7 +82,7 @@ sub get_tags {
     my ($title, $thumbhash, $file, $globalarg, $oneshotarg) = @_;
 
     #Use the logger to output status - they'll be passed to a specialized logfile and written to STDOUT.
-    my $logger = LANraragi::Model::Utils::get_logger("E-Hentai","plugins");
+    my $logger = LANraragi::Model::Utils::get_logger("My Cool Plugin","plugins");
 
     #Work your magic here - You can create subroutines below to organize the code better
     $logger->info("Gettin' tags");
@@ -100,3 +106,15 @@ sub get_tags_from_somewhere {
 }
 
 1;</pre>
+
+### API Functions 
+
+This section contains a few bits of code for things you'd want to be doing with Plugins.
+
+* **Write messages to the Plugin Log**
+
+* **Make requests to a remote WebService**
+
+* **Read values in the LRR Database**
+
+* **Extract files from the archive being examined**

@@ -2,6 +2,8 @@
   * [Available Language and Modules](#building-your-own)
   * [Metadata Syntax](#cloning-the-base-lrr-image)
   * [Expected Input](#cloning-the-base-lrr-image)
+  * [Global and One-Shot Arguments](#cloning-the-base-lrr-image)
+  * [Expected Output](#cloning-the-base-lrr-image)
   * [Installing and Testing your Plugin](#cloning-the-base-lrr-image)
 - [Boilerplate and Frequently used API functions](#native-linux-installation)
   * [Plugin Template](#a-small-fyi-about-vendor-perl)

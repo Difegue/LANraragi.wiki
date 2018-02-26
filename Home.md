@@ -22,8 +22,7 @@ Thank you for showing interest in this networked chinese comic reading software.
 # For Developers
 
 - [Hacking and Contributing](#paste-your-document-in-here)
-  * [Environment Setup](#and-a-table-of-contents)
-  * [Running the Development Server](#on-the-right)
+  * [Environment Setup and Debug Mode](#and-a-table-of-contents)
   * [Testing](#on-the-right)
   * [Codebase Architecture and Style](#on-the-right)
 - [Writing Plug-ins](#paste-your-document-in-here)

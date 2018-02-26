@@ -73,6 +73,8 @@ If LANraragi is running in Debug Mode, debug messages from your plugin will be l
 ## Boilerplate and Frequently used API functions
 
 ### Plugin Template
+
+Examples speak better than words: The code below is a fully-working plugin stub. 
 <pre>package LANraragi::Plugin::MyNewPlugin;
 
 use strict;

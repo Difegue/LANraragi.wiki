@@ -141,7 +141,7 @@ Due to this setup demanding a subsystem usually meant for developers, I wouldn't
 However, it is deceptively simple:  
 
 * Step 1: Install the [Redis Windows Port](https://github.com/MicrosoftArchive/redis/releases/download/win-3.2.100/Redis-x64-3.2.100.msi)
-* Step 2: Follow the [Linux Guide](#native-linux-installation) in your WSL terminal, omitting the Redis installation in dependencies.
+* Step 2: Follow the [Linux Guide](#native-linux-installation) in your WSL terminal.
 
 In this hybrid setup, LRR interacts with the Windows Redis server seamlessly. Magic!  
 

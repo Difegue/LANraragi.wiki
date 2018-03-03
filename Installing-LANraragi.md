@@ -49,7 +49,9 @@ docker run [yadda yadda] difegue/lanraragi:0.4.0
 The previous setup gets a working LANraragi container from the Docker Hub, but you can build your own bleeding edge version by executing ``npm run docker-build``  from a cloned Git repo.  
 
 This will use your cloned Git repo to build the image, modifications you might have made included.  
-Of course, it requires a Docker installation. If you're running WSL(which can't run Docker natively), you can directly use the Docker for Windows executable with a simple symlink: 
+
+Of course, this requires a Docker installation.  
+If you're running WSL(which can't run Docker natively), you can directly use the Docker for Windows executable with a simple symlink: 
 `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe' /usr/local/bin/docker`
 
 ## Vagrant Installation (Recommended for Windows 7/8)

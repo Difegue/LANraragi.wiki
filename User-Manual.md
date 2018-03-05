@@ -8,7 +8,7 @@ The first step you'll probably do is head to the Configuration page to change/di
 When logged in as Admin in LRR, you have access to the full functionalities of the app.  
 Unlogged users can only read (and download) archives that are already on the server.  
 
-If you're running the app on a server that's potentially accessible by others, I recommend leaving password protection enabled and changing the default password. (Although there's already a big red popup to remind you of that you can't really say it enough)  
+If you're running the app on a server that's potentially accessible by others, I recommend leaving password protection enabled and changing the default password. (Although there's already a big red popup to remind you of that, you can't really say it enough)  
 
 Besides password protection, the Configuration page has a few detailed lesser settings you can tweak at will.  
 
@@ -24,11 +24,15 @@ By default, this folder is placed at the root of the LRR installation, but you c
 
 You can add archives to the application by either copying them to the content folder, or using the built-in uploader tool.  
 They'll be automatically indexed and added to the database.  
-Plugins will also be ran automatically to try and fetch metadata for them, if enabled. (See the category below for more information.)
+Plugins will also be ran automatically to try and fetch metadata for them, if enabled. (See the "Importing Metadata" section for more information.)  
+ 
+**Hot Tip** : If you plan on setting your content folder to a folder that already contains archives, you might want to enable said Plugin auto-execution beforehand, so that metadata will be fetched for your files as they're added. You can still do it afterwards on a per-archive basis.
 
 When reading an archive, it is automatically extracted to a temporary folder.  
 This folder is then simply loaded into the built-in Reader.  
-You can click the information icon on the right-side of the Reader to know more about its controls.
+[Screenshot]  
+You can click the information icon on the right-side of the Reader to know more about its controls.  
+Automatic bookmarking is also present: When reopening the archive, it'll show you the page you last stopped at.
 
 ## Importing Metadata (Plugins)
 
@@ -49,9 +53,40 @@ Once this is done, you can use the **Plugin Configuration** page to choose which
 
 ### Themes
 
+The front-end interface of LANraragi is customizable out of the box through CSS.  
+A few themes are built-in already. Theme Preference is saved on a per-user basis.  
+
+To change Theme, click the matching button on the footer of every page:  
+[Screenshot here]  
+- [First Steps and Configuration](#first-steps-and-configuration)
+- [Adding and Reading Archives](#adding-and-reading-archives)
+- [Importing Metadata (Plugins)](#importing-metadata--plugins-)
+- [Other Options](#other-options)
+  * [Themes](#themes)
+  * [Database Backup/Restore](#database-backup-restore)
+  * [Statistics](#statistics)
+  * [Logs](#logs)
+
+You can write your own themes by modifying the existing ones - Dropping them in the _/public/themes_ folder will make them selectable by anyone. (For Docker/Vagrant Users who don't have access to the LRR folder - We're working on something.)
+
 ### Database Backup/Restore
+
+Right as it says on the tin. This page allows you to backup the entire database to a JSON file.  
+This includes, for every file:  
+- The unique ID of the archive (For the more technologically-enclined: LRR uses a SHA-1 hash of the first 512KBs of the file as the ID)
+- The saved tags 
+- The saved title 
+
+This JSON can then be restored in another LRR instance, if it has archives with matching unique IDs.
 
 ### Statistics
 
+This page shows basic stats about your content folder, as well as your most used tags.
+[Screenshot here]
+
 ### Logs
 
+This page allows you to quickly see logs from the app, in case something went wrong.  
+If you enable _Debug Mode_ in Configuration, more logs will be displayed.  
+
+**Hot Tip** : If you enable Debug Mode for troubleshooting purposes, make sure to disable it once you're done! 

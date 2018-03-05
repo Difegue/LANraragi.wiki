@@ -83,7 +83,7 @@ This JSON can then be restored in another LRR instance, if it has archives with 
 
 ### Statistics
 
-This page shows basic stats about your content folder, as well as your most used tags.
+This page shows basic stats about your content folder, as well as your most used tags.  
 [Screenshot here]
 
 ### Logs

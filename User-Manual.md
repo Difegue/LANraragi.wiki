@@ -1,3 +1,13 @@
+- [First Steps and Configuration](#first-steps-and-configuration)
+- [Adding and Reading Archives](#adding-and-reading-archives)
+- [Importing Metadata (Plugins)](#importing-metadata--plugins-)
+- [Other Options](#other-options)
+  * [Themes](#themes)
+  * [Database Backup/Restore](#database-backup-restore)
+  * [Statistics](#statistics)
+  * [Logs](#logs)
+
+
 If you're reading this, you're probably in front of a freshly-unboxed LANraragi installation.  
 Here are a few guidelines to make the most out of it.
 
@@ -58,14 +68,6 @@ A few themes are built-in already. Theme Preference is saved on a per-user basis
 
 To change Theme, click the matching button on the footer of every page:  
 [Screenshot here]  
-- [First Steps and Configuration](#first-steps-and-configuration)
-- [Adding and Reading Archives](#adding-and-reading-archives)
-- [Importing Metadata (Plugins)](#importing-metadata--plugins-)
-- [Other Options](#other-options)
-  * [Themes](#themes)
-  * [Database Backup/Restore](#database-backup-restore)
-  * [Statistics](#statistics)
-  * [Logs](#logs)
 
 You can write your own themes by modifying the existing ones - Dropping them in the _/public/themes_ folder will make them selectable by anyone. (For Docker/Vagrant Users who don't have access to the LRR folder - We're working on something.)
 

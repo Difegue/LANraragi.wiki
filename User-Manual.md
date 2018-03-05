@@ -57,7 +57,12 @@ To use a plugin on a single archive, you need to access its **editing** page by 
 
 To use plugins automatically, you need to enable the option in Configuration first.  
 [Screenshot 2]  
-Once this is done, you can use the **Plugin Configuration** page to choose which plugins will be automatically executed, and set their options if they need any.
+Once this is done, you can use the **Plugin Configuration** page to choose which plugins will be automatically executed, and set their options if they need any.  
+
+LRR ships with a few plugins out of the box, in the _/lib/LANraragi/Plugins_ folder.  
+To install other Plugins (in .pm format), drag them to this folder and they'll appear in Plugin Configuration.  
+
+**Hot Tip** : Plugins have as much control over your system as the main LANraragi application does! When installing Plugins from unknown sources, do a little research first. 
 
 ## Other Options
 

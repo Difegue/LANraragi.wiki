@@ -1,14 +1,13 @@
-- [How To Write a Plugin for LRR](#docker-installation-recommended)
-  * [Available Language and Modules](#building-your-own)
-  * [Plugin Metadata](#cloning-the-base-lrr-image)
-  * [Expected Input](#cloning-the-base-lrr-image)
-  * [Global and One-Shot Arguments](#cloning-the-base-lrr-image)
-  * [Expected Output](#cloning-the-base-lrr-image)
-  * [Installing and Testing your Plugin](#cloning-the-base-lrr-image)
-- [Boilerplate and Frequently used API functions](#native-linux-installation)
-  * [Plugin Template](#a-small-fyi-about-vendor-perl)
-  * [API functions](#needed-dependencies)
-
+- [How To Write a Plugin for LRR](#how-to-write-a-plugin-for-lrr)
+  * [Available Language and Modules](#available-language-and-modules)
+  * [Plugin Metadata](#plugin-metadata)
+  * [Expected Input](#expected-input)
+  * [Global and One-Shot Arguments](#global-and-one-shot-arguments)
+  * [Expected Output](#expected-output)
+  * [Installing and Testing your Plugin](#installing-and-testing-your-plugin)
+- [Boilerplate and Frequently used API functions](#boilerplate-and-frequently-used-api-functions)
+  * [Plugin Template](#plugin-template)
+  * [API Functions](#api-functions)
 
 ## How To Write a Plugin for LRR
 

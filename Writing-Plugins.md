@@ -18,7 +18,8 @@ This part of the documentation aims at giving pointers to would-be Plugin develo
 ### Available Language and Modules
 
 Plugins are expected to be [Perl Modules](http://www.perlmonks.org/?node_id=102347).  
-Only one subroutine needs to be implemented for the module to be recognized: `get_tags`, which contains your working code.  You're free to implement other subroutines for cleaner code, of course.
+Only one subroutine needs to be implemented for the module to be recognized: `get_tags`, which contains your working code.  You're free to implement other subroutines for cleaner code, of course.  
+Besides this subroutine, you also need to implement the `plugin_info` hash, which contains the metadata for your Plugin.
 
 Once the module is recognized, it will be available for use in LANraragi.  
 All Perl features are available for use, as well as all installed CPAN Modules and LRR API functions present.  
@@ -32,10 +33,45 @@ Still, as said in the User Documentation, be careful of what you do with Plugins
 
 ### Plugin Metadata  
 
+Metadata follows a simple format, being all present in a hash returned by the `plugin_info` subroutine:  
+<pre>
+#Meta-information about your plugin.
+sub plugin_info {
+
+    return (
+        #Standard metadata
+        name  => "My Plugin",
+        namespace => "dummyplug",
+        author => "Hackerman",
+        version  => "0.001",
+        description => "This is the description of my Plugin",
+        global_arg => "This is the description for a global argument that will be used on all executions of this plugin",
+        oneshot_arg => "This is the description for a one-shot argument that can be entered by the user when executing this plugin on a file"
+    );
+
+}
+</pre>
+There are no restrictions on what you can write in those fields, except for the namespace, which should preferrably be **a single word.**  
+It's used as a unique ID for your Plugin in various parts of the app.
 ### Expected Input 
 
 The following section deals with writing the `get_tags` subroutine.  
+When executing your Plugin, LRR will call this subroutine and pass it the following variables:  
 
+<pre>
+sub get_tags {
+
+    #First lines you should have in the subroutine
+    shift;
+    my ($title, $tags, $thumbhash, $file, $globalarg, $oneshotarg) = @_;
+</pre>
+
+- _$title_: The title of the archive, as entered by the User. 
+- _$tags_: The tags that are already in LRR for this archive, if there are any.
+- _$thumbhash_: A SHA-1 hash of the first image of the archive.
+- _$file_: The filesystem path to the archive.
+- _$globalarg_: Value of your global argument, if it's been set by the User.
+- _$oneshotarg_: Value of your one-shot argument, if it's been set by the User.
 
 ### Global and One-Shot Arguments
 
@@ -48,13 +84,15 @@ The **One-Shot Argument** can be set by the user every time he uses your Plugin 
 It's more meant for special overrides you'd want to use for this specific file:  
 For example, in E-Hentai and nHentai plugins, it can be used to set a specific Gallery URL you want to pull tags from. 
 
-If you want the user to be able to enter those arguments, the `global_arg` and `oneshot_arg` fields must be present in metadata, and contain brief descriptions of what your arguments are for.
+If you want the user to be able to enter those arguments, the `global_arg` and `oneshot_arg` fields must be present in `plugin_info`, and contain brief descriptions of what your arguments are for. Those descriptions will be shown to the user.
 
 ### Expected Output
 
-Once you're done and obtained your tags, all that's needed for LRR to handle them is to return a hash containg said tags:
+Once you're done and obtained your tags, all that's needed for LRR to handle them is to return a hash containg said tags.  
+Tags are expected to be separated by commas, like this: 
 
-<pre>return ( tags => "my tags" );</pre>
+<pre>return ( tags => "my:new, tags:here, look ma no namespace" );</pre>  
+
 
 If you couldn't obtain tags for some reason, you can tell LRR that an error occurred by returning a hash containing an "error" field:
 
@@ -109,7 +147,7 @@ sub get_tags {
 
     #LRR gives your plugin the recorded title for the file, the filesystem path to the file, and the custom arguments if available.
     shift;
-    my ($title, $thumbhash, $file, $globalarg, $oneshotarg) = @_;
+    my ($title, $tags, $thumbhash, $file, $globalarg, $oneshotarg) = @_;
 
     #Use the logger to output status - they'll be passed to a specialized logfile and written to STDOUT.
     my $logger = LANraragi::Model::Utils::get_logger("My Cool Plugin","plugins");
@@ -143,8 +181,56 @@ This section contains a few bits of code for things you'd want to be doing with 
 
 * **Write messages to the Plugin Log**
 
+<pre>
+#Use the logger to output status - they'll be passed to a specialized logfile and written to STDOUT.
+my $logger = LANraragi::Model::Utils::get_logger("MyPluginName","plugins");
+
+$plugin->debug("This message will only show if LRR is in Debug Mode")
+$plugin->info("This is your boy Knuckles and we're at Pumpkin Hill");
+$plugin->warn("You ready?");
+$plugin->error("Oh no");
+</pre>
+
+The logger is a preconfigured [Mojo::Log](http://mojolicious.org/perldoc/Mojo/Log) object.
 * **Make requests to a remote WebService**
+
+[Mojo::UserAgent](http://mojolicious.org/perldoc/Mojo/UserAgent) is a full-featured HTTP client coming with LRR you can use.  
+<pre>
+use Mojo::UserAgent;
+
+my $ua = Mojo::UserAgent->new;
+
+#Get HTML from a simple GET request
+$ua->get("http://example.com")->result->body;
+
+#Make a POST request and get the JSON result
+my $rep = $ua->post(
+        "https://jsonplaceholder.typicode.com/" => json => {
+            stage  => "Meteor Herd",
+            location   => [ [ "space", "colony" ] ],
+            emeralds => 3
+        }
+    )->result;
+
+#JSON decoded to a perl object
+my $jsonresponse = $rep->json;
+
+#JSON decoded to a string
+my $textrep      = $rep->body;
+
+</pre>
 
 * **Read values in the LRR Database**
 
+<pre>
+use LANraragi::Model::Config;
+
+my $redis = LANraragi::Model::Config::get_redis;
+
+my $value = $redis->get("key");
+</pre>
+
+This uses the excellent [Perl binding library](http://search.cpan.org/~dams/Redis-1.991/lib/Redis.pm) for Redis.
 * **Extract files from the archive being examined**
+
+_To be added in 0.5.1_

@@ -177,7 +177,7 @@ sub get_tags_from_somewhere {
 
 ### API Functions 
 
-This section contains a few bits of code for things you'd want to be doing with Plugins.
+This section contains a few bits of code for things you might want to do with Plugins.
 
 * **Write messages to the Plugin Log**
 

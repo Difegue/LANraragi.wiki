@@ -12,7 +12,7 @@ Thank you for showing interest in this networked chinese comic reading software.
 - [Using LANraragi](https://github.com/Difegue/LANraragi/wiki/User-Manual)
   * [First Steps and Configuration](https://github.com/Difegue/LANraragi/wiki/User-Manual#first-steps-and-configuration)
   * [Adding and Reading Archives](https://github.com/Difegue/LANraragi/wiki/User-Manual#adding-and-reading-archives)
-  * [Importing Metadata (Plugins)](https://github.com/Difegue/LANraragi/wiki/User-Manual#importing-metadata--plugins-)
+  * [Importing Metadata (Plugins)](https://github.com/Difegue/LANraragi/wiki/User-Manual#importing-metadata-plugins-)
   * [Other Options](https://github.com/Difegue/LANraragi/wiki/User-Manual#other-options)
 - [Updating LANraragi](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi)
   * [Docker](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#docker)

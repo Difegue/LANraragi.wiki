@@ -25,10 +25,9 @@ Thank you for showing interest in this networked chinese comic reading software.
   * [Environment Setup and Debug Mode](#and-a-table-of-contents)
   * [Testing](#on-the-right)
   * [Codebase Architecture and Style](#on-the-right)
-- [Writing Plug-ins](#paste-your-document-in-here)
-  * [How To Write a Plugin](#paste-your-document-in-here)
-  * [Testing a Plugin and Interfacing with LRR](#paste-your-document-in-here)
-  * [Boilerplate and Frequently used API functions](#paste-your-document-in-here)
+- [Writing Plug-ins](https://github.com/Difegue/LANraragi/wiki/Writing-Plugins)
+  * [How To Write a Plugin](https://github.com/Difegue/LANraragi/wiki/Writing-Plugins#how-to-write-a-plugin-for-lrr)
+  * [Boilerplate and Frequently used API functions](https://github.com/Difegue/LANraragi/wiki/Writing-Pluginss#boilerplate-and-frequently-used-api-functions)
 
 NOTE: This documentation only applies to the Mojolicious port, from v.0.4.5 onwards.
 For old documentation, look [here](https://github.com/Difegue/LANraragi/blob/08632f30dd0ecae52ceb01df02c848e81e074f09/tools/LRR_CGI_Documentation.zip).

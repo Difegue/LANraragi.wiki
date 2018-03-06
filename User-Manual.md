@@ -1,6 +1,6 @@
 - [First Steps and Configuration](#first-steps-and-configuration)
 - [Adding and Reading Archives](#adding-and-reading-archives)
-- [Importing Metadata (Plugins)](#importing-metadata--plugins-)
+- [Importing Metadata (Plugins)](#importing-metadata-plugins-)
 - [Other Options](#other-options)
   * [Themes](#themes)
   * [Database Backup/Restore](#database-backup-restore)

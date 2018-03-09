@@ -103,7 +103,7 @@ As such, it's not automatically installed by our installer scripts. Vendor Perl 
 ```  
 apt-get update
 apt-get upgrade -y
-apt-get install build-essential make gnupg cpanminus redis-server unar imagemagick libimage-magick-perl 
+apt-get install build-essential make gnupg cpanminus redis-server unar imagemagick libimage-magick-perl libssl-dev zlib1g-dev
 ```  
 _Base software dependencies._  
 

@@ -1,3 +1,4 @@
+- [For users migrating from 0.4.x versions]
 - [Docker Installation (Recommended)](#docker-installation-recommended)
   * [Cloning the base LRR image](#cloning-the-base-lrr-image)
   * [Building your own](#building-your-own)
@@ -10,6 +11,15 @@
   * [Needed dependencies](#needed-dependencies-1)
   * [Installing LRR](#installing-lrr-1)
 - [Windows Subsystem for Linux Installation](#windows-subsystem-for-linux-installation)
+
+## For users migrating from 0.4.x versions  
+
+The database format having slightly changed (a lot), you'll have to run a migration script if you want to keep your curated database.  
+Drag [this script](https://github.com/Difegue/LANraragi/blob/master/tools/migrate-database.pl) to your 0.4 install folder, and execute it:
+`perl migrate-database.pl 127.0.0.1:6379 0`  
+
+Replace 127.0.0.1:6379 and 0 by your Redis address and Database number respectively (if you don't know those leave the above defaults).  
+The script will produce a json file you'll be able to reimport into a 0.5 install. (Only after said 0.5 has recognized your archive files.)
 
 ## Docker Installation (Recommended)
 

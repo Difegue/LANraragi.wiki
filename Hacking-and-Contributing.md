@@ -1,4 +1,10 @@
-
+- [Environment Setup and Debug Mode](#environment-setup-and-debug-mode)
+- [Codebase Architecture and Style](#codebase-architecture-and-style)
+  * [Coding Style](#coding-style)
+  * [Main App Architecture](#main-app-architecture)
+  * [Background Worker](#background-worker)
+  * [Installation Script](#installation-script)
+- [Database Architecture](#database-architecture)
 
 ## Environment Setup and Debug Mode
 

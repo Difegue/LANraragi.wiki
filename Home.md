@@ -21,10 +21,10 @@ Thank you for showing interest in this networked chinese comic reading software.
 
 # For Developers
 
-- [Hacking and Contributing](#paste-your-document-in-here)
-  * [Environment Setup and Debug Mode](#and-a-table-of-contents)
-  * [Testing](#on-the-right)
-  * [Codebase Architecture and Style](#on-the-right)
+- [Hacking and Contributing](https://github.com/Difegue/LANraragi/wiki/Hacking-and-Contributing)
+  * [Environment Setup and Debug Mode](https://github.com/Difegue/LANraragi/wiki/Hacking-and-Contributing#environment-setup-and-debug-mode)
+  * [Codebase Architecture and Style](https://github.com/Difegue/LANraragi/wiki/Hacking-and-Contributing#codebase-architecture-and-style)
+  * [Database Architecture](https://github.com/Difegue/LANraragi/wiki/Hacking-and-Contributing#database-architecture)
 - [Writing Plug-ins](https://github.com/Difegue/LANraragi/wiki/Writing-Plugins)
   * [How To Write a Plugin](https://github.com/Difegue/LANraragi/wiki/Writing-Plugins#how-to-write-a-plugin-for-lrr)
   * [Boilerplate and Frequently used API functions](https://github.com/Difegue/LANraragi/wiki/Writing-Plugins#boilerplate-and-frequently-used-api-functions)

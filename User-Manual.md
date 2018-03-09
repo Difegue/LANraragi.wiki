@@ -13,6 +13,8 @@ Here are a few guidelines to make the most out of it.
 
 ## First Steps and Configuration
 
+**Hot Tip** : If you want to change the used Redis address/database (the defaults are good enough for 98% of people), you can do so by editing the lrr.conf file at the root.
+
 The first step you'll probably do is head to the Configuration page to change/disable the default password.  
 
 When logged in as Admin in LRR, you have access to the full functionalities of the app.  

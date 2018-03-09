@@ -1,6 +1,6 @@
 
 
-### Environment Setup and Debug Mode
+## Environment Setup and Debug Mode
 
 Once you've got a running LANraragi instance, you can basically dive right into the files to modify stuff to your needs. As you need raw access to the files, a native OS install is needed! I recommend a Linux or WSL install, as the _morbo_ development server only works on Linux.  
 
@@ -12,51 +12,74 @@ The major difference is that this server will automatically reload when you modi
 You'll also probably want to enable **Debug Mode** in the LRR Options, as that will allow you to view debug-tier logs, alongside the raw Mojolicious logs.
 
 
-### Codebase Architecture and Style
+## Codebase Architecture and Style
 
-LRR is written in Perl on the server-side with the help of the [Mojolicious](http://mojolicious.org/) framework, with basic JQuery on the clientside. No real frameworks are being used at this time.  
-
+LRR is written in Perl on the server-side with the help of the [Mojolicious](http://mojolicious.org/) framework, with basic JQuery on the clientside.   
 **npm** is used for JavaScript dependency management and basic shortcuts, while **cpanm** is used for Perl dependency management.
 
-## Coding Style  
+### Coding Style  
 
+While Perl's mantra is "There's more than one way to do it", I try to make LRR follow the PBP, aka Perl Best Practices.  
+This is done by the use of the [Perl::Critic](https://metacpan.org/pod/Perl::Critic) module, which reports PBP violations.  
+If installed, you can run the critic on the entire LRR source tree through the `npm run critic` shortcut command.
 
+I also run [perltidy](https://en.wikipedia.org/wiki/PerlTidy) on the source tree every now and then for consistency.
 
-## Background Worker
+### Main App Architecture
 
-## Installation Script 
+```
+root/
+|- content <- Default content folder 
+|
+|- lib <- Core application code
+|  |- LANraragi.pm <- Entrypoint for the app, contains basic startup code and routing to Controllers
+|  |- Shinobu.pm <- Background Worker (see below)
+|  +- LANraragi
+|     |- Controller <- One Controller per page
+|        +- *.pm <- Index, Config, Reader, Api, etc.
+|     |- Model <- Application code that doesn't rely on Mojolicious
+|        |- Backup.pm <- Encodes/Decodes Backup JSONs
+|        |- Config.pm <- Communicates with the Redis DB to store/retrieve Configuration
+|        |- Plugins.pm <- Executes Plugins on archives
+|        |- Reader.pm <- Archive Extraction 
+|        +- Utils.pm <- Generic Functions 
+|     +- Plugin <- LRR Plugins are stored here
+|        +- *.pm
+|
+|- log <- Application Logs end up here
+|
+|- public <- Files available to Web Clients
+|  |- css <- Global CSS sheets
+|     |- lrr.css
+|     +- vendor <- Third-party CSS sheets obtained through NPM
+|  |- img <- Image resources
+|  |- js <- JavaScript functions
+|     |- *.js
+|     +- vendor <- Third-party JS obtained through NPM
+|  |- temp <- Archives are extracted in this folder to be served to clients. Also used for thumbnail creation.
+|  +- themes <- Contains CSS sheets for Themes.
+|
+|- script
+|  +- lanraragi <- Bootstrap script, starts LANraragi.pm
+|
+|- tests <- Tests go here
+|
+|- templates <- Templates for Web pages
+|  +- *.html.tt2 
+|
+|- tools <- Contains scripts for building and installing LRR.
+|  |- DockerSetup <- Dockerfile and configuration files for LRR Docker Container
+|  |- VagrantSetup <- Vagrantfile for LRR Vagrant Machine
+|  |- cpanfile <- Perl dependencies description
+|  |- install.pl <- LANraragi Installer
+|  |- logo.png/svg <- Self-explanatory
+|
+|- lrr.conf <- Mojolicious configuration file
++- package.json <- NPM file, contains front-end dependency listing and shortcuts
 
+```
 
-For PRs, as long as I can read it, it's fine! Which [might be easier said than done](https://www.perl.com/pub/2000/01/10PerlMyths.html/#Perl_looks_like_line_noise). 
+### Background Worker
 
+### Installation Script 
 
-
-
-
-
-<pre>
-- root/
-    - content/ <- Empty folder, present as a default for adding archives to the app.
-    - functions/ <- Core application code, split into files for each part of the app.
-        - functions_config.pl <- This one in particular contains the default configuration values as well as Redis database settings.
-    - img/ <- Media and thumbnail storage
-    - js/ <- Core application JavaScript
-    - styles/ <- Theme storage and core application CSS
-    - templates/ <- HTML files used by the matching core pages. 
-    - tests/ <- Tests. Ran by npm when executing the command npm test. 
-    - tools/ <- Deployment files and scripting for Docker/Vagrant.
-    - *.pl files <- Core pages:
-        - ajax.pl <- API functions used by JavaScript for various small operations (metadata saving, thumbnail generation, etc.)
-        - backup.pl <- Database Backup page.
-        - config.pl <- Webapp Configuration page.
-        - edit.pl <- Metadata Edition page.
-        - index.pl <- Landing page, archive list. 
-        - login.pl <- Login page.
-        - random.pl <- "Give me a random archive" page.
-        - reader.pl <- Archive Reader.
-        - stats.pl <- Database Statistics page. 
-        - tags.pl <- Mass Tagging page. 
-        - upload.pl <- Archive Uploader. 
-
-
-</pre>

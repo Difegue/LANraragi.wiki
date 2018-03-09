@@ -2,7 +2,8 @@
 
 ## Environment Setup and Debug Mode
 
-Once you've got a running LANraragi instance, you can basically dive right into the files to modify stuff to your needs. As you need raw access to the files, a native OS install is needed! I recommend a Linux or WSL install, as the _morbo_ development server only works on Linux.  
+Once you've got a running LANraragi instance, you can basically dive right into the files to modify stuff to your needs. As you need raw access to the files, a native OS install is needed!  
+I recommend a Linux or WSL install, as the _morbo_ development server only works on Linux.  
 
 Said development server can be ran with the `npm run dev-server` command.  
 The major difference is that this server will automatically reload when you modify any file within LANraragi.  
@@ -100,8 +101,42 @@ This allows it to always stay responsive/quick even with hundreds of archives in
 **Behaviour in Debug Mode**
 
 In Debug Mode, the Mojolicious server auto-restarts on every file modification.  
-As this also used to spawn multiple copies of the Background Worker, a **lockfile** mechanism was implemented 
+As this also used to spawn multiple copies of the Background Worker, a **lockfile** mechanism was implemented.  
+As long as the _shinobu-lockfile_ is present at the root, the Background Worker won't be spawned on a server reload and instead show a warning.
 
 ### Installation Script 
 
+The _install.pl_ script is essentially a sequence of commands executed to install the backend and frontend dependencies needed to run LRR, as well as basic environment checks.
+
 ## Database Architecture
+
+You can look inside the LRR Redis database at any moment through the `redis-cli` tool. The base architecture is as follows:  
+```
+-Redis Database
+|- **************************************** <- 40-character long ID for every logged archive
+|  |- tags <- Saved tags
+|  |- name <- Name of the archive file, kept for filesystem checks
+|  |- title <- Title of the archive, as set by the User 
+|  |- file <- Filesystem path to archive
+|  |- isnew <- Whether the archive has been opened in LRR once or not
+|  +- thumbhash <- SHA-1 hash of the first image of the archive
+|
+|- LRR_CONFIG <- Configuration keys, usually set through the LRR Configuration page.
+|  |- tempmaxsize  
+|  |- autotag  
+|  |- blacklist  
+|  |- devmode  
+|  |- readorder  
+|  |- motd 
+|  |- pagesize  
+|  |- dirname  
+|  |- htmltitle 
+|  +- enablepass <- Enable/Disable Password Authentication. 
+|
++- LRR_JSONCACHE <- JSON Cache Storage
+   |- force_refresh <- If set to 1, Shinobu will rebuild the cache on its next iteration.
+   |- archive_list <- JSON
+   +- archive_count <- Number of archives in content folder. If the actual number differs from this saved value, a rebuild will be triggered.
+
+
+```

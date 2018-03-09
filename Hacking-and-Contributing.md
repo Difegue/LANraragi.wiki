@@ -79,7 +79,29 @@ root/
 
 ```
 
-### Background Worker
+### Background Worker  
+
+The Shinobu Background Worker runs in parallel of the LRR Mojolicious Server and handles various tasks repeatedly:  
+
+- Scanning the content folder for new archives
+- Adding new archives and executing Plugins on them if enabled
+- Regenerates the JSON cache when metadata or archive count changes
+
+It's a second process spawned through the Proc::Background Perl Module.  
+
+**About the JSON Cache** 
+
+The JSON cache represents all the current archives in the content folder, alongside their metadata.  
+This cache is then loaded by the main page of LRR.  
+
+LANraragi by itself does not modify this cache in any way: It only consumes it.  
+This allows it to always stay responsive/quick even with hundreds of archives in the database -- All the indexing work is left to the Shinobu worker.
+
+**Behaviour in Debug Mode**
+
+In Debug Mode, the Mojolicious server auto-restarts on every file modification.  
+As this also used to spawn multiple copies of the Background Worker, a **lockfile** mechanism was implemented 
 
 ### Installation Script 
 
+## Database Architecture

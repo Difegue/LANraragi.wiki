@@ -1,4 +1,4 @@
-- [For users migrating from 0.4.x versions]
+- [For users migrating from 0.4.x versions](#for-users-migrating-from-04x-versions)
 - [Docker Installation (Recommended)](#docker-installation-recommended)
   * [Cloning the base LRR image](#cloning-the-base-lrr-image)
   * [Building your own](#building-your-own)

@@ -44,6 +44,7 @@ When reading an archive, it is automatically extracted to a temporary folder.
 This folder is then simply loaded into the built-in Web Reader.  
 
 You can click the information icon on the right-side of the Reader to know more about its controls.  
+![](https://a.pomf.cat/ausyvy.PNG)  
 Automatic bookmarking is also present: When reopening the archive, it'll show you the page you last stopped at.
 
 ## Importing Metadata (Plugins)

@@ -41,8 +41,8 @@ Plugins will also be ran automatically to try and fetch metadata for them, if en
 **Hot Tip** : If you plan on setting your content folder to a folder that already contains archives, you might want to enable said Plugin auto-execution beforehand, so that metadata will be fetched for your files as they're added. You can still do it afterwards on a per-archive basis.
 
 When reading an archive, it is automatically extracted to a temporary folder.  
-This folder is then simply loaded into the built-in Reader.  
-[Screenshot]  
+This folder is then simply loaded into the built-in Web Reader.  
+
 You can click the information icon on the right-side of the Reader to know more about its controls.  
 Automatic bookmarking is also present: When reopening the archive, it'll show you the page you last stopped at.
 
@@ -55,11 +55,12 @@ Said Plugins can be used in two different ways:
 - Automatically on every newly added archive.  
 
 To use a plugin on a single archive, you need to access its **editing** page by clicking the pencil icon on the main view.  
-[Add Screenshot here]  
+![](https://a.pomf.cat/wuspdt.PNG)  
 
 To use plugins automatically, you need to enable the option in Configuration first.  
-[Screenshot 2]  
+![](https://a.pomf.cat/cvhbty.PNG)  
 Once this is done, you can use the **Plugin Configuration** page to choose which plugins will be automatically executed, and set their options if they need any.  
+![](https://a.pomf.cat/mpwcti.PNG)  
 
 LRR ships with a few plugins out of the box, in the _/lib/LANraragi/Plugins_ folder.  
 To install other Plugins (in .pm format), drag them to this folder and they'll appear in Plugin Configuration.  
@@ -74,7 +75,7 @@ The front-end interface of LANraragi is customizable out of the box through CSS.
 A few themes are built-in already. Theme Preference is saved on a per-user basis.  
 
 To change Theme, click the matching button on the footer of every page:  
-[Screenshot here]  
+![](https://a.pomf.cat/gpuqyn.PNG)  
 
 You can write your own themes by modifying the existing ones - Dropping them in the _/public/themes_ folder will make them selectable by anyone. (For Docker/Vagrant Users who don't have access to the LRR folder - We're working on something.)
 
@@ -91,7 +92,7 @@ This JSON can then be restored in another LRR instance, if it has archives with 
 ### Statistics
 
 This page shows basic stats about your content folder, as well as your most used tags.  
-[Screenshot here]
+![](https://a.pomf.cat/weotok.PNG)  
 
 ### Logs
 

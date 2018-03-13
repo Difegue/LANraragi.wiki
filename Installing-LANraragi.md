@@ -31,7 +31,7 @@ It also allows for easy installation on Windows/Mac !
 Download [the Docker setup](https://www.docker.com/products/docker) and install it. Once you're done, execute:  
 ``
 docker run --name=lanraragi -p 3000:3000 --mount type=bind,source=[YOUR_CONTENT_DIRECTORY],target=/home/koyomi/lanraragi/content difegue/lanraragi
-``
+``  
 **Hot Tip** : You can tell Docker to auto-restart the LRR container by adding the --restart always flag to this command.  
 
 The content directory you have to specify in the command above will contain archives you either upload through the software or directly drop in, alongside generated thumbnails. (Standard behavior)

@@ -48,13 +48,18 @@ docker stop lanraragi
 docker start lanraragi
 docker rm lanraragi
 ```  
+The previous command doesn't specify a version, so Docker will by default pull the _latest_ tag, which matches the latest stable release.  
 
-Keep in mind that due to the magic of the _Docker Cloud™_, the container on the _latest_ tag is always based on the latest files from the git repo. For better or for worse.
-
-[Tags](https://hub.docker.com/r/difegue/lanraragi/tags/) exist for major releases, so you can use those if the latest branch is too unstable:  
+[Tags](https://hub.docker.com/r/difegue/lanraragi/tags/) exist for major releases, so you can use those if you want to run another version:  
 ``
 docker run [yadda yadda] difegue/lanraragi:0.4.0
+``  
+
+Or if you're feeling **extra dangerous**, you can run the last files directly from the _dev_ branch of the Git repo through the _nightly_ tag:  
 ``
+docker run [zoinks] difegue/lanraragi:nightly
+``
+
 
 ### Building your own
 

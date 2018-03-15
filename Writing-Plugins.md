@@ -185,7 +185,7 @@ This section contains a few bits of code for things you might want to do with Pl
 my $logger = LANraragi::Model::Utils::get_logger("MyPluginName","plugins");
 
 $plugin->debug("This message will only show if LRR is in Debug Mode")
-$plugin->info("This is your boy Knuckles and we're at Pumpkin Hill");
+$plugin->info("You know me the fighting freak Knuckles and we're at Pumpkin Hill");
 $plugin->warn("You ready?");
 $plugin->error("Oh no");
 </pre>

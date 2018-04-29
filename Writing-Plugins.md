@@ -235,7 +235,7 @@ This uses the excellent [Perl binding library](http://search.cpan.org/~dams/Redi
 If you're running 0.5.2 or later:
 
 <pre>
-
+#Check if info.json is in the archive located at $file
 if (LANraragi::Model::Utils::is_file_in_archive($file,"info.json")) {
 
         #Extract info.json

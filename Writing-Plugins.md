@@ -232,4 +232,18 @@ my $value = $redis->get("key");
 This uses the excellent [Perl binding library](http://search.cpan.org/~dams/Redis-1.991/lib/Redis.pm) for Redis.
 * **Extract files from the archive being examined**
 
-_To be added in 0.5.1_
+If you're running 0.5.2 or later:
+
+<pre>
+
+if (LANraragi::Model::Utils::is_file_in_archive($file,"info.json")) {
+
+        #Extract info.json
+        LANraragi::Model::Utils::extract_file_from_archive($file, "info.json");
+
+        #Extracted files go to public/temp/plugin
+        my $filepath = "./public/temp/plugin/info.json";
+
+        #Do whatever you need
+}
+</pre>

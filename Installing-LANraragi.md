@@ -2,12 +2,15 @@
 - [Docker Installation (Recommended)](#docker-installation-recommended)
   * [Cloning the base LRR image](#cloning-the-base-lrr-image)
   * [Building your own](#building-your-own)
-- [Vagrant Installation (Recommended for Windows 7/8)](#vagrant-installation-recommended-for-windows-78)
+- [Vagrant Installation (Recommended for Dockerless machines)](#vagrant-installation-recommended-for-windows-78)
 - [Native Linux Installation](#native-linux-installation)
   * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
   * [Needed dependencies](#needed-dependencies)
   * [Installing LRR](#installing-lrr)
-- [Native Windows Installation](#native-windows-installation)
+- [Manual Windows Installation](#native-windows-installation)
+  * Downloading and running the QuickStarter
+  * What's installed on your machine
+- [Manual Windows Installation](#native-windows-installation)
   * [Needed dependencies](#needed-dependencies-1)
   * [Installing LRR](#installing-lrr-1)
 - [Windows Subsystem for Linux Installation](#windows-subsystem-for-linux-installation)

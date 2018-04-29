@@ -7,7 +7,7 @@
   * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
   * [Needed dependencies](#needed-dependencies)
   * [Installing LRR](#installing-lrr)
-- [Manual Windows Installation](#native-windows-installation)
+- [Automatic Windows Installation](#automatic-windows-installation)
   * Downloading and running the QuickStarter
   * What's installed on your machine
 - [Manual Windows Installation](#native-windows-installation)

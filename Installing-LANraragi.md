@@ -2,7 +2,7 @@
 - [Docker Installation (Recommended)](#docker-installation-recommended)
   * [Cloning the base LRR image](#cloning-the-base-lrr-image)
   * [Building your own](#building-your-own)
-- [Vagrant Installation (Recommended for Dockerless machines)](#vagrant-installation-recommended-for-windows-78)
+- [Vagrant Installation (Recommended for Dockerless machines)](#vagrant-installation-recommended-for-dockerless-machines)
 - [Native Linux Installation](#native-linux-installation)
   * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
   * [Needed dependencies](#needed-dependencies)
@@ -74,7 +74,7 @@ Of course, this requires a Docker installation.
 If you're running WSL(which can't run Docker natively), you can directly use the Docker for Windows executable with a simple symlink: 
 `sudo ln -s '/mnt/c/Program Files/Docker/Docker/resources/bin/docker.exe' /usr/local/bin/docker`
 
-## Vagrant Installation (Recommended for Windows 7/8)
+## Vagrant Installation (Recommended for Dockerless machines)
 
 You can use the available Vagrantfile with [Vagrant](https://www.vagrantup.com/downloads.html) to deploy a virtual machine on your computer with LANraragi preinstalled.  
 Download [the Vagrantfile setup](https://github.com/Difegue/LANraragi/raw/master/tools/VagrantSetup) and put it in your future LANraragi folder, and enter the following commands in a terminal pointed to that folder:

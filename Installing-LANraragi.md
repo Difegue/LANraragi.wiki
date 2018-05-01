@@ -7,10 +7,10 @@
   * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
   * [Needed dependencies](#needed-dependencies)
   * [Installing LRR](#installing-lrr)
-- [Automatic Windows Installation (Recommended)](#automatic-windows-installation)
-  * Downloading and running the QuickStarter
-  * What's installed on your machine
-- [Manual Windows Installation](#native-windows-installation)
+- [Automatic Windows Installation (Recommended)](#automatic-windows-installation-recommended)
+  * [Downloading and running the QuickStarter](#downloading-and-running-the-quickstarter)
+  * [What's installed on your machine](#whats-installed-on-your-machine)
+- [Manual Windows Installation](#manual-windows-installation)
   * [Needed dependencies](#needed-dependencies-1)
   * [Installing LRR](#installing-lrr-1)
 - [Windows Subsystem for Linux Installation](#windows-subsystem-for-linux-installation)
@@ -151,9 +151,33 @@ npm start http://127.0.0.1:8000
 ```
 All listen locations [supported by "listen" in Mojo::Server::Daemon](http://www.mojolicious.org/perldoc/Mojo/Server/Daemon#listen) are valid.
 
-## Native Windows Installation
+## Automatic Windows Installation (Recommended)  
 
 With the Mojolicious port, all of LANraragi's software dependencies have working Windows versions, making native installs now possible!
+
+### Downloading and running the QuickStarter  
+
+Just download the QuickStarter .zip from one of [the releases](https://github.com/Difegue/LANraragi/releases) and extract it somewhere. The folder will look like this:  
+```  
+berrybrew/
+lanraragi/
+redis/
+unar/
+start-lanraragi.bat
+```  
+Just run the .bat and you're on your way!  
+The first launch takes a bit longer due to having to download some more software dependencies.  
+No Administrator privileges are required.
+
+### What's installed on your machine  
+
+The QuickStarter downloads a Perl installation to `C:/berrybrew`.  
+Apart from that, all data is self-contained in the QuickStarter folder, and can be moved between Windows machines freely.  
+Archives are in `/lanraragi/content`, while the database will be located at the root of the folder, as `dump.rdb`.
+
+## Manual Windows Installation
+
+The steps below allow you to reproduce the automatic installation by hand.  
 
 ### Needed dependencies
 

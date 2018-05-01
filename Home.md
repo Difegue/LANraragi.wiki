@@ -19,6 +19,7 @@ Thank you for showing interest in this networked chinese comic reading software.
 - [Updating LANraragi](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi)
   * [Docker](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#docker)
   * [Vagrant](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#vagrant)
+  * [Windows QuickStarter](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#windows-quickstarter)
   * [Native OS Versions](https://github.com/Difegue/LANraragi/wiki/Updating-LANraragi#native-os-installs--linux-windows-)
 
 # For Developers

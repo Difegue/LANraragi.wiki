@@ -1,6 +1,7 @@
 - [Docker](#docker)
 - [Vagrant](#vagrant)
-- [Native OS installs (Linux/Windows)](#native-os-installs--linux-windows-)
+- [Windows QuickStarter](#windows-quickstarter)
+- [Manual OS installs (Linux/Windows)](#native-os-installs-linuxwindows)
 
 
 ## Docker
@@ -25,6 +26,11 @@ vagrant up
 vagrant provision
 ```
 Those two commands will update the wrapped Docker image to the latest one(basically automatically doing the commands written up there on the Docker section). No other operations are needed.
+
+## Windows QuickStarter  
+
+Simply overwrite your previous QuickStarter folder with the new one.  
+⚠️Do **not** delete the database (dump.rdb) or the content folder!
 
 ## Native OS installs (Linux/Windows)
 

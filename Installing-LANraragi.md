@@ -173,7 +173,7 @@ No Administrator privileges are required.
 
 The QuickStarter downloads a Perl installation to `C:/berrybrew`.  
 Apart from that, all data is self-contained in the QuickStarter folder, and can be moved between Windows machines freely.  
-Archives are in `/lanraragi/content`, while the database will be located at the root of the folder, as `dump.rdb`.
+The database will be located at the root of the folder, as `dump.rdb`.
 
 ## Manual Windows Installation
 

@@ -149,7 +149,7 @@ sub get_tags {
     my ($title, $tags, $thumbhash, $file, $globalarg, $oneshotarg) = @_;
 
     #Use the logger to output status - they'll be passed to a specialized logfile and written to STDOUT.
-    my $logger = LANraragi::Model::Utils::get_logger("My Cool Plugin","plugins");
+    my $logger = LANraragi::Utils::Generic::get_logger("My Cool Plugin","plugins");
 
     #Work your magic here - You can create subroutines below to organize the code better
     $logger->info("Gettin' tags");
@@ -182,7 +182,7 @@ This section contains a few bits of code for things you might want to do with Pl
 
 <pre>
 #Use the logger to output status - they'll be passed to a specialized logfile and written to STDOUT.
-my $logger = LANraragi::Model::Utils::get_logger("MyPluginName","plugins");
+my $logger = LANraragi::Generic::Utils::get_logger("MyPluginName","plugins");
 
 $plugin->debug("This message will only show if LRR is in Debug Mode")
 $plugin->info("You know me the fighting freak Knuckles and we're at Pumpkin Hill");
@@ -236,10 +236,10 @@ If you're running 0.5.2 or later:
 
 <pre>
 #Check if info.json is in the archive located at $file
-if (LANraragi::Model::Utils::is_file_in_archive($file,"info.json")) {
+if (LANraragi::Utils::Archive::is_file_in_archive($file,"info.json")) {
 
         #Extract info.json
-        LANraragi::Model::Utils::extract_file_from_archive($file, "info.json");
+        LANraragi::Utils::Archive::extract_file_from_archive($file, "info.json");
 
         #Extracted files go to public/temp/plugin
         my $filepath = "./public/temp/plugin/info.json";

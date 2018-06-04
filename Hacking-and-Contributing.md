@@ -107,6 +107,7 @@ This allows it to always stay responsive/quick even with hundreds of archives in
 **Behaviour in Debug Mode**
 
 In Debug Mode, the Mojolicious server auto-restarts on every file modification.  
+You also get access to the Mojolicious logs in LRR's built-in Log View.
 
 ### Installation Script 
 

@@ -107,8 +107,6 @@ This allows it to always stay responsive/quick even with hundreds of archives in
 **Behaviour in Debug Mode**
 
 In Debug Mode, the Mojolicious server auto-restarts on every file modification.  
-As this also used to spawn multiple copies of the Background Worker, a **lockfile** mechanism was implemented.  
-As long as the _shinobu-lockfile_ is present at the root, the Background Worker won't be spawned on a server reload and instead show a warning.
 
 ### Installation Script 
 

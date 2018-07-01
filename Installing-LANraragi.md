@@ -7,7 +7,7 @@
   * [A small FYI about Vendor Perl](#a-small-fyi-about-vendor-perl)
   * [Needed dependencies](#needed-dependencies)
   * [Installing LRR](#installing-lrr)
-- [Automatic Windows Installation (Recommended)](#automatic-windows-installation-recommended)
+- [Automatic Windows Installation](#automatic-windows-installation)
   * [Downloading and running the QuickStarter](#downloading-and-running-the-quickstarter)
   * [What's installed on your machine](#whats-installed-on-your-machine)
 - [Manual Windows Installation](#manual-windows-installation)
@@ -151,9 +151,13 @@ npm start http://127.0.0.1:8000
 ```
 All listen locations [supported by "listen" in Mojo::Server::Daemon](http://www.mojolicious.org/perldoc/Mojo/Server/Daemon#listen) are valid.
 
-## Automatic Windows Installation (Recommended)  
+## Automatic Windows Installation   
 
 With the Mojolicious port, all of LANraragi's software dependencies have working Windows versions, making native installs now possible!
+
+ℹ **Small Warning as of 0.5.3:**  
+Mojolicious has [dropped official support for Windows](https://metacpan.org/pod/distribution/Mojolicious/lib/Mojolicious/Guides/FAQ.pod#How-well-is-Windows-supported-by-Mojolicious?).  
+Native releases will continue to be published and work in the foreseeable future, but you might encounter slight instability.
 
 ### Downloading and running the QuickStarter  
 

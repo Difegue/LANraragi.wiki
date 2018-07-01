@@ -1,6 +1,6 @@
 - [First Steps and Configuration](#first-steps-and-configuration)
 - [Adding and Reading Archives](#adding-and-reading-archives)
-- [Importing Metadata (Plugins)](#importing-metadata-plugins-)
+- [Importing Metadata (Plugins)](#importing-metadata-plugins)
 - [Other Options](#other-options)
   * [Themes](#themes)
   * [Database Backup/Restore](#database-backup-restore)
@@ -64,7 +64,10 @@ Once this is done, you can use the **Plugin Configuration** page to choose which
 ![](https://a.pomf.cat/mpwcti.PNG)  
 
 LRR ships with a few plugins out of the box, in the _/lib/LANraragi/Plugins_ folder.  
-To install other Plugins (in .pm format), drag them to this folder and they'll appear in Plugin Configuration.  
+To install other Plugins (in .pm format), drag them to this folder and they'll appear in Plugin Configuration. 
+ 
+You can also install Plugins through the "Install Plugin" button in Plugin Configuration.  
+This feature requires Debug Mode to be enabled for security purposes. Debug Mode can be disabled once you're done installing Plugins.
 
 **Hot Tip** : Plugins have as much control over your system as the main LANraragi application does! When installing Plugins from unknown sources, do a little research first. 
 

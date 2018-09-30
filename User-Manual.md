@@ -6,6 +6,7 @@
   * [Database Backup/Restore](#database-backup-restore)
   * [Statistics](#statistics)
   * [Logs](#logs)
+  * [Favorite Tags](#favorite-tags)
 
 
 If you're reading this, you're probably in front of a freshly-unboxed LANraragi installation.  
@@ -42,6 +43,8 @@ Plugins will also be ran automatically to try and fetch metadata for them, if en
 
 When reading an archive, it is automatically extracted to a temporary folder.  
 This folder is then simply loaded into the built-in Web Reader.  
+
+TODO add reader options paragraph
 
 You can click the information icon on the right-side of the Reader to know more about its controls.  
 ![](https://a.pomf.cat/ausyvy.PNG)  
@@ -103,4 +106,13 @@ This page shows basic stats about your content folder, as well as your most used
 This page allows you to quickly see logs from the app, in case something went wrong.  
 If you enable _Debug Mode_ in Configuration, more logs will be displayed.  
 
-**Hot Tip** : If you enable Debug Mode for troubleshooting purposes, make sure to disable it once you're done! 
+**Hot Tip** : If you enable Debug Mode for troubleshooting purposes, make sure to disable it once you're done!
+
+### Favorite Tags
+
+In Configuration, you can set five tags as your **favorites**.  
+They'll appear in the archive index as shortcut buttons, which you can toggle to instantly perform a search for said tag.  
+Toggling multiple buttons at once is an OR operation, not an AND -- Selecting _jojo_ and _touhou_ will give you archives containing one or both of those tags.
+
+**Hot Tip** : If you do want AND searches in your favorites, you can do so using a quick regex:  
+```jojo.*touhou``` for instance, will only search for archives containing both those tags.

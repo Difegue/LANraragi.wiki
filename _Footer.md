@@ -1,0 +1,1 @@
+[Go back to Documentation Index](https://github.com/Difegue/LANraragi/wiki)

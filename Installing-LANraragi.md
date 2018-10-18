@@ -132,7 +132,7 @@ All you need to do is clone the git repo somewhere (or download one of [the rele
 I recommend doing this with a brand new Linux user account. (I'm using "koyomi" here):  
 
 ```  
-git clone http://github.com/Difegue/LANraragi /home/koyomi/lanraragi
+git clone -b master http://github.com/Difegue/LANraragi /home/koyomi/lanraragi
 cd /home/koyomi/lanraragi && sudo npm run lanraragi-installer install-full
 ```  
 Once this is done, you can get started by running ``npm start`` and opening [http://localhost:3000](http://localhost:3000).  

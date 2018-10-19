@@ -44,14 +44,16 @@ sub plugin_info {
         author => "Hackerman",
         version  => "0.001",
         description => "This is the description of my Plugin",
-        global_arg => "This is the description for a global argument that will be used on all executions of this plugin",
-        oneshot_arg => "This is the description for a one-shot argument that can be entered by the user when executing this plugin on a file"
+        oneshot_arg => "This is the description for a one-shot argument that can be entered by the user when executing this plugin on a file",
+        global_args => ["This is the description for the first global argument that will be used on all executions of this plugin","second global argument", "third global argument"]
+        
     );
 
 }
 </pre>
 There are no restrictions on what you can write in those fields, except for the namespace, which should preferrably be **a single word.**  
-It's used as a unique ID for your Plugin in various parts of the app.
+It's used as a unique ID for your Plugin in various parts of the app.  
+The `global_args` array can contain as many arguments as you need.
 ### Expected Input 
 
 The following section deals with writing the `get_tags` subroutine.  
@@ -62,28 +64,28 @@ sub get_tags {
 
     #First lines you should have in the subroutine
     shift;
-    my ($title, $tags, $thumbhash, $file, $globalarg, $oneshotarg) = @_;
+    my ($title, $tags, $thumbhash, $file, $oneshotarg, @args) = @_;
 </pre>
 
 - _$title_: The title of the archive, as entered by the User. 
 - _$tags_: The tags that are already in LRR for this archive, if there are any.
 - _$thumbhash_: A SHA-1 hash of the first image of the archive.
 - _$file_: The filesystem path to the archive.
-- _$globalarg_: Value of your global argument, if it's been set by the User.
 - _$oneshotarg_: Value of your one-shot argument, if it's been set by the User.
+- _@args_: Array containing all your Global Arguments, if their values have been set by the User.
 
 ### Global and One-Shot Arguments
 
-Besides information about the archive, LRR can also transmit to your plugin two arguments: A Global argument and a One-Shot Argument.  
+Besides information about the archive, LRR can also transmit to your plugin multiple kinds of arguments: Global arguments and a One-Shot Argument. 
 
-The **Global Argument** can be set by the user in Plugin Configuration, and is transmitted every time.  
+The **Global Arguments** can be set by the user in Plugin Configuration, and are transmitted every time.  
 Typical uses for it include login credentials for a remote website, configuration options, etc. Basic stuff.
 
 The **One-Shot Argument** can be set by the user every time he uses your Plugin on a specific file, through LRR's Edit Menu.  
 It's more meant for special overrides you'd want to use for this specific file:  
 For example, in E-Hentai and nHentai plugins, it can be used to set a specific Gallery URL you want to pull tags from. 
 
-If you want the user to be able to enter those arguments, the `global_arg` and `oneshot_arg` fields must be present in `plugin_info`, and contain brief descriptions of what your arguments are for. Those descriptions will be shown to the user.
+If you want the user to be able to enter those arguments, the `global_args` and `oneshot_arg` fields must be present in `plugin_info`, and contain brief descriptions of what your arguments are for. Those descriptions will be shown to the user. For `global_args`, the field **MUST** contain an array, even if it only has one argument inside!
 
 ### Expected Output
 
@@ -135,8 +137,8 @@ sub plugin_info {
         description => "This is base boilerplate for writing LRR plugins.",
         #If your plugin uses/needs custom arguments, input their name here. 
         #This name will be displayed in plugin configuration next to an input box for global arguments, and in archive edition for one-shot arguments.
-        global_arg => "This is a global argument that will be used on all executions of this plugin",
-        oneshot_arg => "This is a one-shot argument that can be entered by the user when executing this plugin on a file"
+        oneshot_arg => "This is a one-shot argument that can be entered by the user when executing this plugin on a file",
+global_args => ["This is a global argument that will be used on all executions of this plugin", "second argument"]
     );
 
 }
@@ -146,7 +148,7 @@ sub get_tags {
 
     #LRR gives your plugin the recorded title for the file, the filesystem path to the file, and the custom arguments if available.
     shift;
-    my ($title, $tags, $thumbhash, $file, $globalarg, $oneshotarg) = @_;
+    my ($title, $tags, $thumbhash, $file, $oneshotarg, @args) = @_;
 
     #Use the logger to output status - they'll be passed to a specialized logfile and written to STDOUT.
     my $logger = LANraragi::Utils::Generic::get_logger("My Cool Plugin","plugins");

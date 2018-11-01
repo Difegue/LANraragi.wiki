@@ -1,4 +1,4 @@
-![logo](https://raw.githubusercontent.com/Difegue/LANraragi/master/tools/logo.png)
+# This Documentation is outdated. Please use https://sugoi.gitbook.io/lanraragi/ from now on.
 
 Thank you for showing interest in this networked chinese comic reading software.  
 
